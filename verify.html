@@ -1,39 +1,25 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<title>אימות</title>
-<style>
-  html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family:system-ui,sans-serif;}
-  #w{width:100%;padding:0;}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עברנו לכתובת חדשה: קופון</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://couponisrael.com/">
+<noscript><meta http-equiv="refresh" content="0; url=https://couponisrael.com/"></noscript>
+<script>
+(function () {
+  var SITE = "https://couponisrael.com", path = "/", HASH = {};
+  var q = new URLSearchParams(''), h = location.hash;
+  if (HASH[h]) { path = HASH[h]; h = ''; }
+  function go(p, params) { var s = params.toString(); location.replace(SITE + p + (s ? '?' + s : '') + h); }
+  go(path, q);
+})();
+</script>
+<style>body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;margin:0;padding:48px 16px;text-align:center;color:#1a1a1a;background:#fff}a{color:#2B62DA}</style>
 </head>
 <body>
-<div id="w"></div>
-<script>
-  // דף אימות אנטי-ספאם שנטען בתוך טופסי האפליקציה. הוא מציג את הווידג'ט של Cloudflare ומעביר לאפליקציה רק את הטוקן.
-  // מפתח האתר (ציבורי) מגיע בפרמטר ?k=... מהאפליקציה.
-  var qs = new URLSearchParams(location.search);
-  var key = qs.get('k') || '';
-  var theme = qs.get('t') === 'dark' ? 'dark' : 'light';   // מתאים את הווידג'ט למראה האפליקציה
-  function send(m){ try { window.ReactNativeWebView.postMessage(JSON.stringify(m)); } catch (e) {} }
-  window.onTurnstileLoad = function () {
-    if (!key) { send({ t: 'error' }); return; }
-    turnstile.render('#w', {
-      sitekey: key,
-      appearance: 'interaction-only',   // בלתי נראה, ומוצג רק אם נדרשת אינטראקציה
-      language: 'he',                    // טקסט בעברית
-      theme: theme,
-      size: 'flexible',                  // רוחב מלא, כמו שדה בטופס
-      callback: function (token) { send({ t: 'token', token: token }); send({ t: 'height', h: 0 }); },
-      'before-interactive-callback': function () { send({ t: 'height', h: 80 }); },
-      'expired-callback': function () { send({ t: 'expired' }); },
-      'error-callback': function () { send({ t: 'error' }); }
-    });
-  };
-</script>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad" async defer></script>
+<p>העמוד עבר לאתר קופון.</p>
+<p><a href="https://couponisrael.com/">להמשך ל-couponisrael.com</a></p>
 </body>
 </html>
